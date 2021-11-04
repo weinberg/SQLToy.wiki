@@ -1,12 +1,25 @@
 A great way to learn how something works is to do it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
 
-## But I'm not an "internals" gal! I can't learn this stuff!
+## But I'm not an "internals" guy/gal! I can't learn this stuff!
 
-Snap out of it! You will be amazed at how simple most of this is. If you know some Javascript you will have no problem and you will learn way more about SQL than you will by reading a SQL manual.
+1. Put up your right hand.
+1. Slap yourself in the face.
+1. Snap out of it!
 
-For example here is one operation we will be implementing. It's called "ORDER BY":
+You will be amazed at how simple most of this is. If you know some Javascript you will have no problem. You will learn way more about SQL than you would by just reading a SQL manual.
 
+For example here is one operation we will be implementing. It's called "LIMIT":
 
+```
+const LIMIT = (table, limit) => {
+  return {
+    name: table.name,
+    rows: table.rows.slice(0, limit),
+  }
+}
+```
+
+It takes a table object and returns a table object with a slice of the rows array. That's it! Now yes I did cherry pick like the simplest possible operation but it doesn't get _that_ much more complicated. Give it a shot.
 
 ## What is SQL?
 
