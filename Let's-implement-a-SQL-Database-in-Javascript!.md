@@ -62,7 +62,7 @@ result = SELECT(result,['employee.status', 'charity_group.name','COUNT(charity_g
 result = DISTINCT(result, ['employee.status', 'charity_group.name', 'count'])
 result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 
-JSDB Output:
+// JSDB Output:
 ┌─────────────────┬──────────────────────┬───────┐
 │ employee.status │  charity_group.name  │ count │
 ├─────────────────┼──────────────────────┼───────┤
