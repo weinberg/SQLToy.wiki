@@ -81,9 +81,27 @@ As you can see the results are almost identical.
 
 If you look at the two blocks of code above you will notice that the order in which the operations are listed is different. The SQL query has `SELECT` first, then some `JOIN`s, `WHERE`, `GROUP BY` and `ORDER BY`.
 
-The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, etc. It's all jumbled up! Why is this.
+The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then the `SELECT`, etc. It's all jumbled up! Why is this?
 
-#### SQL does not process a query in the order the operations are written.
+# Key concept #1:
 
-Here is the logical sequence which is followed by all SQL databases when processing a query:
+#### SQL does not process a query in the order the operations are written in the query
 
+Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
+
+1. FROM and JOIN
+1. WHERE
+1. GROUP BY
+1. AGGREGATE FUNCTIONS
+1. HAVING
+1. SELECT
+1. ORDER BY
+1. LIMIT
+
+This **logical** order is different than the **lexical** order in which a query is written.
+
+# Key concept #2:
+
+#### SQL operations can be logically treated as taking one or more tables as input and generating a table as output.
+
+This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. Some operations add additional data into the table (like GROUP BY will keep track of the grouped elements in a way that AGGREGATE FUNCTIONs can operate on them). But essentially SQL processing can be though of as a pipeline which takes tables in and puts tables out.
