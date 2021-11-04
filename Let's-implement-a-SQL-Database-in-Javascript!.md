@@ -79,7 +79,11 @@ As you can see the results are almost identical.
 
 # SQL Order of Operations
 
-One stumbling block on the way to learning SQL is understanding the
-difference between how you write a SQL query and how the database
-executes it.
+If you look at the two blocks of code above you will notice that the order in which the operations are listed is different. The SQL query has `SELECT` first, then some `JOIN`s, `WHERE`, `GROUP BY` and `ORDER BY`.
+
+The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, etc. It's all jumbled up! Why is this.
+
+#### SQL does not process a query in the order the operations are written.
+
+Here is the logical sequence which is followed by all SQL databases when processing a query:
 
