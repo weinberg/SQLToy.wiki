@@ -1,4 +1,4 @@
-A great way to learn how something works is to do it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
+A great way to learn how something works is to build it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
 
 ## But I'm not an "internals" guy/gal! I can't learn this stuff!
 
