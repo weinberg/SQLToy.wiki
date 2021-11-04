@@ -4,9 +4,8 @@ A great way to learn how something works is to do it yourself. In this post I wi
 
 1. Put up your right hand.
 1. Slap yourself in the face.
-1. Snap out of it!
 
-You will be amazed at how simple most of this is. If you know some Javascript you will have no problem. You will learn way more about SQL than you would by just reading a SQL manual.
+Snap out of it! You will be amazed at how simple most of this is. If you know some Javascript you will have no problem. You will learn way more about SQL than you would by just reading a SQL manual.
 
 For example here is one operation we will be implementing. It's called "LIMIT":
 
