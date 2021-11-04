@@ -122,6 +122,6 @@ This **logical** order is different than the **lexical** order in which a query 
 
 ## Key concept #2:
 
-### SQL operations take tables as input and generate tables as output
+### Logically speaking, SQL operations take tables as input and generate tables as output
 
 This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with only the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
