@@ -18,7 +18,7 @@ const LIMIT = (table, limit) => {
 }
 ```
 
-It takes a table object and returns a table object with a slice of the rows array. That's it! Now did I cherry-pick the simplest possible operation? Yes I did but it doesn't get _that_ much more complicated. Give it a shot!
+It takes a table object and returns a table object with a slice of the rows array. That's it! Now did I cherry-pick the simplest possible operation? Yes I did; but it doesn't get _that_ much more complicated. Give it a shot!
 
 ## What is SQL?
 
