@@ -52,13 +52,9 @@ SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
 
 JSDB:
 ```
-let result = JOIN(employee, employee_charity_group,
-  (c) => c["employee_charity_group.A"] === c["employee.id"]
-);
-result = JOIN(result, charity_group,
-  (c) => c["employee_charity_group.B"] === c["charity_group.id"]
-);
-
+let result;
+result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);
+result = JOIN(result, charity_group, (c) => c["employee_charity_group.B"] === c["charity_group.id"] );
 result = WHERE(result, (row) => row['employee.salary'] > 150000);
 result = GROUP_BY(result, ['employee.status', 'charity_group.name']);
 result = COUNT(result, 'charity_group.name');
