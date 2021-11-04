@@ -8,7 +8,7 @@ When you want to put some data in or get some data out of a SQL Database you wri
 
 Here’s an example:
 
-`|SELECT name FROM employee;|`
+`SELECT name FROM employee;`
 
 This query will return the name of all the employees in a database.
 
@@ -18,7 +18,7 @@ A very simple SQL database which in fact has no parser and therefore cannot even
 
 For example the above query will look like this:
 
-`|SELECT(employee, ['name']);|`
+`SELECT(employee, ['name']);`
 
 ## But will it be cool?
 
@@ -27,14 +27,14 @@ both SQL and our Javascript SQL which I’ll be calling JSDB.
 
 SQL:
 ```
-|SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
-JOIN employee_charity_group 
-  ON employee_charity_group.a = employee.id
-JOIN charity_group
-  ON charity_group.id = employee_charity_group.b
-WHERE employee.salary > 150000
-GROUP BY status, charity_group.name
-ORDER BY count DESC;
+SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
+  JOIN employee_charity_group 
+    ON employee_charity_group.a = employee.id
+  JOIN charity_group
+    ON charity_group.id = employee_charity_group.b
+  WHERE employee.salary > 150000
+  GROUP BY status, charity_group.name
+  ORDER BY count DESC;
 
 // PostgreSQL output:
 +----------+--------------------+---------+
@@ -52,23 +52,16 @@ ORDER BY count DESC;
 
 JSDB:
 ```
-|let result = JOIN(
-  employee,
-  employee_charity_group,
+let result = JOIN(employee, employee_charity_group,
   (c) => c["employee_charity_group.A"] === c["employee.id"]
 );
-result = JOIN(
-  result,
-  charity_group,
+result = JOIN(result, charity_group,
   (c) => c["employee_charity_group.B"] === c["charity_group.id"]
 );
 
 result = WHERE(result, (row) => row['employee.salary'] > 150000);
-
-result = GROUP_BY(result,
-           ['employee.status', 'charity_group.name']);
+result = GROUP_BY(result, ['employee.status', 'charity_group.name']);
 result = COUNT(result, 'charity_group.name');
-
 result = SELECT(result,['employee.status', 'charity_group.name','COUNT(charity_group.name)'],{'COUNT(charity_group.name)': 'count'})
 result = DISTINCT(result, ['employee.status', 'charity_group.name', 'count'])
 result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
