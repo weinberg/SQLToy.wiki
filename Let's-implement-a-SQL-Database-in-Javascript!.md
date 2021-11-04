@@ -1,5 +1,13 @@
 A great way to learn how something works is to do it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
 
+## But I'm not an "internals" gal! I can't learn this stuff!
+
+Snap out of it! You will be amazed at how simple most of this is. If you know some Javascript you will have no problem and you will learn way more about SQL than you will by reading a SQL manual.
+
+For example here is one operation we will be implementing. It's called "ORDER BY":
+
+
+
 ## What is SQL?
 
 SQL stands for Structured Query Language and it is the lingua franca of very many relational databases. A relational database is a common data storage and retrieval program in which you can put well… data. It’s like a home-base for your data.
@@ -102,6 +110,6 @@ This **logical** order is different than the **lexical** order in which a query 
 
 ## Key concept #2:
 
-### SQL operations can be logically treated as taking one or more tables as input and generating a table as output.
+### SQL operations take tables as input and generate tables as output
 
-This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. Some operations add additional data into the table (like GROUP BY will keep track of the grouped elements in a way that AGGREGATE FUNCTIONs can operate on them). But essentially SQL processing can be though of as a pipeline which takes tables in and puts tables out.
+This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with only the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
