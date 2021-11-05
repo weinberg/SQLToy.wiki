@@ -1,11 +1,6 @@
 A great way to learn how something works is to build it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
 
-## But I'm not an "internals" guy/gal! I can't learn this stuff!
-
-1. Put up your right hand.
-1. Slap yourself in the face.
-
-Snap out of it! You will be amazed at how simple most of this is. If you know some Javascript you will have no problem. And you will learn way more about SQL than you would by just reading a SQL manual.
+If the thought of creating a database seems beyond your reach, give it a shot. You will be amazed at how simple most of this is. If you know some Javascript you will have no problem.
 
 For example here is one operation we will be implementing. It's called "LIMIT":
 
