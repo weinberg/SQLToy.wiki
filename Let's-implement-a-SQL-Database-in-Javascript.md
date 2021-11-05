@@ -105,7 +105,7 @@ The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then t
 
 ## Key concept #1:
 
-### SQL does not process a query in the order the operations are written in the query
+### SQL does not process a query in the same order that the operations are written
 
 Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
 
