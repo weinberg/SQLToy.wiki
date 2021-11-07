@@ -1,4 +1,4 @@
-A great way to learn how something works is to build it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
+A great way to learn how something works is to build it yourself. In this wiki I will walk you through the implementation of a very simple SQL database using only Javascript.
 
 When I say simple I mean it's all in memory and there are no transactions, indexes or optimizations.
 
@@ -6,7 +6,7 @@ If the thought of creating a database seems beyond your reach, give it a shot. I
 
 ## What is SQL?
 
-SQL stands for Structured Query Language and it is the lingua franca of very many relational databases. A relational database is a common data storage and retrieval program in which you can put well… data. It’s like a home-base for your data.
+SQL stands for Structured Query Language and it is the lingua franca of very many relational databases.
 
 When you want to put some data in or get some data out of a SQL Database you write a Query. Queries are written in a kind of quasi-English language which lets you tell the database what you want (but leaves the how-to-do-it up to the database).
 
@@ -14,7 +14,7 @@ Here’s an example:
 
 `SELECT name FROM employee;`
 
-This query will return the name of all the employees in a database.
+This query will return the names of all the employees in a database table called `employee`.
 
 ## What are we going to implement?
 
@@ -24,13 +24,12 @@ For example the above query will look like this:
 
 `SELECT(employee, ['name']);`
 
-## But will it be cool?
+## What can it do?
 
-It will be super cool! As a preview, here’s a much more complex query in
-both SQL and our Javascript SQL which I’ll be calling JSDB.
+As a preview, here’s a much more complex query in both SQL and our Javascript SQL database.
 
-SQL:
-```
+##### SQL
+```SQL
 SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
   JOIN employee_charity_group 
     ON employee_charity_group.a = employee.id
@@ -53,9 +52,8 @@ SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
 +----------+--------------------+---------+|
 ```
 
-
-JSDB:
-```
+##### JSDB
+```javascript
 let result;
 result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);
 result = JOIN(result, charity_group, (c) => c["employee_charity_group.B"] === c["charity_group.id"] );
