@@ -1,19 +1,8 @@
 A great way to learn how something works is to build it yourself. In this post I will walk you through the implementation of a very simple SQL database using only Javascript.
 
-If the thought of creating a database seems beyond your reach, give it a shot. You will be amazed at how simple most of this is. If you know some Javascript you will have no problem.
+When I say simple I mean it's all in memory and there are no transactions, indexes or optimizations.
 
-For example here is one operation we will be implementing. It's called "LIMIT":
-
-```
-const LIMIT = (table, limit) => {
-  return {
-    name: table.name,
-    rows: table.rows.slice(0, limit),
-  }
-}
-```
-
-It takes a table object and returns a table object with a slice of the rows array. That's it! Now did I cherry-pick the simplest possible operation? Yes I did; but it doesn't get _that_ much more complicated. Give it a shot!
+If the thought of creating a database seems beyond your reach, give it a shot. I suspect you will be surprised at how simple most of this is. If you know some Javascript you will have no problem.
 
 ## What is SQL?
 
