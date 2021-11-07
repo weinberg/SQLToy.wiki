@@ -30,7 +30,7 @@ As a preview, here’s a much more complex query in both SQL and our Javascript 
 
 ##### SQL:
 ```SQL
-SELECT distinct status, charity_group.name, COUNT(*) AS count FROM employee
+SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
   JOIN employee_charity_group 
     ON employee_charity_group.a = employee.id
   JOIN charity_group
