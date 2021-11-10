@@ -10,7 +10,7 @@ Here’s an example:
 
 ```sql
 SELECT name FROM employee;
-``
+```
 
 This query will return the names of all the employees in a database table called `employee`.
 
