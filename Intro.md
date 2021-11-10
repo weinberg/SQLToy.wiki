@@ -4,7 +4,7 @@ A great way to learn how something works is to build it yourself. In this case y
 
 ## What is SQL?
 
-SQL stands for Structured Query Language and it is the lingua franca of very many relational databases.
+SQL stands for Structured Query Language. It is the standard interface of most relational databases.
 
 When you want to put some data in or get some data out of a SQL Database you write a Query. Queries are written in a kind of quasi-English language which lets you tell the database what you want (but leaves the how-to-do-it up to the database).
 
