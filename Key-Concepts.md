@@ -2,7 +2,7 @@
 
 Let's look at that query again. Here is the SQL:
 
-##### SQL:
+##### SQL
 ```SQL
 SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
   JOIN employee_charity_group 
@@ -16,7 +16,7 @@ SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
 
 And here is our implementation:
 
-##### JSDB:
+##### JSDB
 ```javascript
 let result;
 result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);
@@ -33,9 +33,10 @@ If you look at the two blocks of code above you will notice that the order in wh
 
 The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then the `SELECT`, etc. It's all jumbled up! Why is this?
 
-## Key concept #1:
+## Key concept #1
+### SQL does not process a query in the same order that it is written
 
-### SQL does not process a query in the same order that the operations are written
+[[/images/query-vs-execution-order.png|Query vs Execution Order]]
 
 Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
 
