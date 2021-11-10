@@ -8,7 +8,9 @@ When you want to put some data in or get some data out of a SQL Database you wri
 
 Here’s an example:
 
-`SELECT name FROM employee;`
+```sql
+SELECT name FROM employee;
+``
 
 This query will return the names of all the employees in a database table called `employee`.
 
@@ -18,7 +20,9 @@ A very simple SQL database which in fact has no parser and therefore cannot even
 
 For example the above query will look like this:
 
-`SELECT(employee, ['name']);`
+```javascript
+SELECT(employee, ['name']);
+```
 
 ## What can it do?
 
