@@ -20,7 +20,9 @@ A very simple SQL database which in fact has no parser and therefore cannot even
 
 For example the above query will look like this:
 
-`SELECT(employee, ['name']);`
+```javascript
+result = SELECT(employee, ['name']);
+```
 
 ## What can it do?
 
