@@ -28,7 +28,7 @@ SELECT(employee, ['name']);
 
 As a preview, here’s a much more complex query in both SQL and our Javascript SQL database.
 
-##### SQL:
+##### SQL
 ```SQL
 SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
   JOIN employee_charity_group 
@@ -52,7 +52,7 @@ SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
 +----------+--------------------+---------+|
 ```
 
-##### JSDB:
+##### JSDB
 ```javascript
 let result;
 result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);
