@@ -8,7 +8,9 @@ When you want to put some data in or get some data out of a SQL Database you wri
 
 Here’s an example:
 
-`SELECT name FROM employee;`
+```SQL
+SELECT name FROM employee;
+```
 
 This query will return the names of all the employees in a database table called `employee`.
 
