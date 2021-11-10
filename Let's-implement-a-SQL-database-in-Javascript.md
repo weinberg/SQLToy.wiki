@@ -2,7 +2,7 @@ A great way to learn how something works is to build it yourself. In this wiki I
 
 When I say simple I mean it's all in memory and there are no transactions, indexes or optimizations.
 
-If the thought of creating a database seems beyond your reach, give it a shot. I suspect you will be surprised at how simple most of this is. If you know some Javascript you will have no problem.
+If the thought of creating a database seems beyond your reach, give it a shot! I suspect you will be surprised at how simple most of this is. If you know some Javascript you will have no problem.
 
 ## What is SQL?
 
@@ -18,7 +18,7 @@ This query will return the names of all the employees in a database table called
 
 ## What are we going to implement?
 
-A very simple SQL database which in fact has no parser and therefore cannot even understand the above query directly. What we will be building are Javascript methods for each of the most common SQL operations like SELECT and JOIN. Then we will manually call them (in code) in the correct order to execute the query.
+A very simple SQL database which in fact has no parser and therefore cannot even understand the above query directly. What we will be building are Javascript methods for each of the most common SQL operations like `SELECT` and `JOIN`. Then we will manually call them (in code) in the correct order to execute the query.
 
 For example the above query will look like this:
 
@@ -79,35 +79,3 @@ result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 
 As you can see the results are almost identical.
 
-# SQL Order of Operations
-
-If you look at the two blocks of code above you will notice that the order in which the operations are listed is different. The SQL query has `SELECT` first, then some `JOIN`s, `WHERE`, `GROUP BY` and `ORDER BY`.
-
-The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then the `SELECT`, etc. It's all jumbled up! Why is this?
-
-## Key concept #1:
-
-### SQL does not process a query in the same order that the operations are written
-
-Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
-
-1. FROM and JOIN
-1. WHERE
-1. GROUP BY
-1. AGGREGATE FUNCTIONS
-1. HAVING
-1. SELECT
-1. ORDER BY
-1. LIMIT
-
-This **logical** order is different than the **lexical** order in which a query is written.
-
-## Key concept #2:
-
-### Logically speaking, SQL operations take tables as input and generate tables as output
-
-This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
-
-When I say "Logically speaking" I mean this is how you should think about the database operation working. In fact it is how we will actually implement the operations as well. In practice however, in a "real" SQL database, there are many more internal data-structures than just tables. That's because they need to worry about lots of things we don't like actually reading and writing to disk, transactions, etc.
-
-For our purposes 
