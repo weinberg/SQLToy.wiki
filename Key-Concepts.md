@@ -2,7 +2,7 @@
 
 SQL queries are made up of operations. These operations must be written in a specific order to be valid SQL. This is the **lexical** order of the query. The **logical** order, is the order in which the database applies the operations when executing the query. This is a different order.
 
-[[/images/query-vs-execution-order.png|Query vs Execution Order]]
+[[/images/query-vs-execution-order.png?v=1|Query vs Execution Order]]
 
 Here is the logical sequence of some core operations which is followed by SQL databases when processing a SELECT query:
 
