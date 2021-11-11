@@ -4,7 +4,7 @@ SQL queries are made up of operations. These operations must be written in a spe
 
 [[/images/query-vs-execution-order.png|Query vs Execution Order]]
 
-Here is the logical sequence of some core operations which is followed by SQL databases when processing a SELECT query:
+Here is the logical sequence which is followed by a SQL database when processing a SELECT query:
 
 1. FROM and JOIN
 1. WHERE
