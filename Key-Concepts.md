@@ -40,6 +40,7 @@ The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then t
 
 Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
 
+```
 1. FROM and JOIN
 1. WHERE
 1. GROUP BY
@@ -48,15 +49,16 @@ Here is the logical sequence of some core operations which is followed by SQL da
 1. SELECT
 1. ORDER BY
 1. LIMIT
+```
 
-This **logical** order is different than the **lexical** order in which a query is written.
+This **logical** order is different than the **lexical** order in which a query is written. The reason for this will become clear when we implement our database.
 
 ## Key concept #2:
 
 ### Logically speaking, SQL operations take tables as input and generate tables as output
 
-This means that a JOIN between two tables will generate a single new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
+This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
-When I say "Logically speaking" I mean this is how you should think about the database operation working. In fact it is how we will actually implement the operations as well. In practice however, in a "real" SQL database, there are many more internal data-structures than just tables. That's because they need to worry about lots of things we don't like actually reading and writing to disk, transactions, etc.
+When I say "Logically speaking" I mean this is how you should think about the database operation working. In fact it is how we will actually implement the operations as well in our very un-optimized toy database. In practice however, in a "real" SQL database, there are many more internal data-structures than just tables. That's because they need to worry about lots of things we don't like reading and writing to disk, transactions, ACID, etc.
 
-For our purposes 
+With these two concepts under our belt we can now begin to actually implement our database.
