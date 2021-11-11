@@ -54,6 +54,6 @@ See how we have re-ordered the operations? This is done for you in a "real" SQL 
 
 This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
-When I say "Logically speaking" I mean this is how you should think about the database operation working. In fact it is how we will actually implement the operations as well in our very un-optimized toy database. In practice however, in a "real" SQL database, there are many more internal data-structures than just tables. That's because they need to worry about lots of things we don't like reading and writing to disk, transactions, ACID, etc.
+When I say "Logically speaking" I mean this is how you should think about the database operation working. In fact it is how we will actually implement the operations as well in our very un-optimized toy database. See how in the JSDB query above we are taking the result of each operation and passing it in as an argument to the next? This is the table pipeline. Tables in, tables out.
 
 With these two concepts under our belt we can now begin to actually implement our database.
