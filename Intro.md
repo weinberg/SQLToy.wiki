@@ -28,7 +28,7 @@ SELECT(employee, ['name']);
 
 ## What can it do?
 
-As a preview, here’s a much more complex query in both SQL and our Javascript SQL database.
+As a preview, here’s a more complex query in both SQL and our Javascript SQL database.
 
 ##### SQL
 ```SQL
@@ -79,5 +79,4 @@ result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 └─────────────────┴──────────────────────┴───────┘
 ```
 
-As you can see the results are almost identical.
-
+Save for some formatting, the results are the same.
