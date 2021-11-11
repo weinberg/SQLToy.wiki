@@ -1,4 +1,4 @@
-# The database does not execute a query in the order it is written
+## 1: The database does not execute a query in the order it is written
 
 SQL queries are made up of operations. These operations must be written in a specific order to be valid SQL. This is the **lexical** order of the query. The **logical** order, is the order in which the database applies the operations when executing the query. This is a different order.
 
@@ -52,7 +52,7 @@ result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 
 See how we have re-ordered the operations? This is done for you in a "real" SQL database. In our case we do it manually.
 
-# Logically speaking, SQL operations take tables as input and generate tables as output
+## 2: Logically speaking, SQL operations take tables as input and generate tables as output
 
 This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
