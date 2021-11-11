@@ -1,4 +1,25 @@
-# SQL Order of Operations
+# The database does not execute a query in the order it is written
+
+SQL queries are made up of operations. These operations must be written in a specific order to be valid SQL. This is the **lexical** order of the query. The **logical** order, is the order in which the database applies the operations when executing the query. This is a different order.
+
+[[/images/query-vs-execution-order.png|Query vs Execution Order]]
+
+Here is the logical sequence of some core operations which is followed by SQL databases when processing a SELECT query:
+
+1. FROM and JOIN
+1. WHERE
+1. GROUP BY
+1. AGGREGATE FUNCTIONS
+1. HAVING
+1. SELECT
+1. ORDER BY
+1. LIMIT
+
+This **logical** order is different than the **lexical** order in which a query is written. The reason for this will become clear when we implement our database.
+
+An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
+
+In our database all the SQL operations are represented by different Javascript functions. We don't have a parser (which would convert an actual SQL query string into an execution plan) so we will have to call the functions ourselves in the right order.
 
 Let's look at that query again. Here is the SQL:
 
@@ -29,33 +50,9 @@ result = DISTINCT(result, ['employee.status', 'charity_group.name', 'count'])
 result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 ```
 
-If you look at the two blocks of code above you will notice that the order in which the operations are listed is different. The SQL query has `SELECT` first, then some `JOIN`s, `WHERE`, `GROUP BY` and `ORDER BY`.
+See how we have re-ordered the operations? This is done for you in a "real" SQL database. In our case we do it manually.
 
-The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then the `SELECT`, etc. It's all jumbled up! Why is this?
-
-### Key concept #1
-#### SQL does not process a query in the same order that it is written
-
-[[/images/query-vs-execution-order.png|Query vs Execution Order]]
-
-Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
-
-1. FROM and JOIN
-1. WHERE
-1. GROUP BY
-1. AGGREGATE FUNCTIONS
-1. HAVING
-1. SELECT
-1. ORDER BY
-1. LIMIT
-
-This **logical** order is different than the **lexical** order in which a query is written. The reason for this will become clear when we implement our database.
-
-An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
-
-### Key concept #2:
-
-#### Logically speaking, SQL operations take tables as input and generate tables as output
+# Logically speaking, SQL operations take tables as input and generate tables as output
 
 This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
