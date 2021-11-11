@@ -9,7 +9,7 @@ Here is the logical sequence of some core operations which is followed by SQL da
 1. FROM and JOIN
 1. WHERE
 1. GROUP BY
-1. AGGREGATE FUNCTIONS
+1. Aggregate Functions (COUNT, SUM, AVG, etc)
 1. HAVING
 1. SELECT
 1. ORDER BY
