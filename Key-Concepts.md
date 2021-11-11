@@ -33,8 +33,8 @@ If you look at the two blocks of code above you will notice that the order in wh
 
 The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then the `SELECT`, etc. It's all jumbled up! Why is this?
 
-## Key concept #1
-### SQL does not process a query in the same order that it is written
+### Key concept #1
+#### SQL does not process a query in the same order that it is written
 
 [[/images/query-vs-execution-order.png|Query vs Execution Order]]
 
@@ -53,9 +53,9 @@ This **logical** order is different than the **lexical** order in which a query 
 
 An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
 
-## Key concept #2:
+### Key concept #2:
 
-### Logically speaking, SQL operations take tables as input and generate tables as output
+#### Logically speaking, SQL operations take tables as input and generate tables as output
 
 This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
