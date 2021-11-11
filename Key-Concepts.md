@@ -40,7 +40,6 @@ The JSDB code calls the `JOIN`s first, then `WHERE`, `GROUP_BY`, `COUNT`, then t
 
 Here is the logical sequence of some core operations which is followed by SQL databases when processing a query:
 
-```
 1. FROM and JOIN
 1. WHERE
 1. GROUP BY
@@ -49,9 +48,10 @@ Here is the logical sequence of some core operations which is followed by SQL da
 1. SELECT
 1. ORDER BY
 1. LIMIT
-```
 
 This **logical** order is different than the **lexical** order in which a query is written. The reason for this will become clear when we implement our database.
+
+An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
 
 ## Key concept #2:
 
