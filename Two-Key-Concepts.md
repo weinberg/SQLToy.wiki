@@ -15,8 +15,6 @@ Here is the logical sequence which is followed by a SQL database when processing
 1. ORDER BY
 1. LIMIT
 
-An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
-
 In our database all the SQL operations are represented by different Javascript functions. We don't have a parser (which would convert an actual SQL query string into an execution plan) so we will have to call the functions ourselves in the right order.
 
 Let's look at that query again. Here is the SQL:
@@ -49,6 +47,8 @@ result = ORDER_BY(result, (a,b) => a.count < b.count ? 1 : -1);
 ```
 
 See how we have re-ordered the operations? This is done for you in a "real" SQL database. In our case we do it manually.
+
+For an excellent article on this topic see here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
 
 Now for our second Key Concept...
 
