@@ -15,8 +15,6 @@ Here is the logical sequence of some core operations which is followed by SQL da
 1. ORDER BY
 1. LIMIT
 
-This **logical** order is different than the **lexical** order in which a query is written. The reason for this will become clear when we implement our database.
-
 An excellent article on this topic is here: [A Beginner’s Guide to the True Order of SQL Operations](https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/)
 
 In our database all the SQL operations are represented by different Javascript functions. We don't have a parser (which would convert an actual SQL query string into an execution plan) so we will have to call the functions ourselves in the right order.
