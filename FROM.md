@@ -1,4 +1,4 @@
-The FROM clause is used to pick a table from which to select data from. It accepts a single table name and returns the table from the database.
+The FROM clause is used to pick a table from which to select data. It accepts a single table name and returns the table from the database.
 
 The method is very simple:
 
@@ -15,8 +15,10 @@ In traditional SQL you can list multiple tables (and subqueries) after the FROM 
 ```SQL
 CREATE TABLE test1 (c char);
 CREATE TABLE test2 (c char);
-INSERT INTO test1 VALUES ('A'),('B');
-INSERT INTO test2 VALUES ('1'),('2');
+INSERT INTO test1 VALUES ('A');
+INSERT INTO test1 VALUES ('B');
+INSERT INTO test2 VALUES ('1');
+INSERT INTO test2 VALUES ('2');
 SELECT * FROM test1, test2;
 +-----+-----+
 | c   | c   |
@@ -28,7 +30,30 @@ SELECT * FROM test1, test2;
 +-----+-----+
 ```
 
-In our database we support this with the CROSS_JOIN method. Subqueries are also possible by just joining on a separately prepared table. So for simplicity sake we only accept a single table argument in the FROM method.
+In our database we support this with the CROSS_JOIN method. For example:
+
+```
+let test1 = CREATE_TABLE('test1');
+let test2 = CREATE_TABLE('test2');
+INSERT_INTO('test1',{ c: 'A' });
+INSERT_INTO('test1',{ c: 'B' });
+INSERT_INTO('test2',{ c: '1' });
+INSERT_INTO('test2',{ c: '2' });
+result = CROSS_JOIN(test1, test2);
+table(result);
+
+┌─────────┬─────────┐
+│ test1.c │ test2.c │
+├─────────┼─────────┤
+│    A    │    1    │
+│    A    │    2    │
+│    B    │    1    │
+│    B    │    2    │
+└─────────┴─────────┘
+```
+
+
+Subqueries are also possible by just joining on a separately prepared table. So for simplicity sake we only accept a single table argument in the FROM method.
 
 Therefore the method is very simple:
 
