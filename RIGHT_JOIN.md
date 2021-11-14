@@ -30,8 +30,50 @@ department
 
 Note that the department table has a value (Engineering) which is not referenced by any `employee.department_id`.
 
+##### PostgreSQL example
 
-## LEFT_JOIN Implementation
+In PosgreSQL a RIGHT JOIN on these tables looks like:
+
+```sql
+SELECT * FROM employee RIGHT JOIN department on employee.department_id = department.id
+
++--------+--------+-----------------+------+-------------+
+| id     | name   | department_id   | id   | name        |
+|--------+--------+-----------------+------+-------------|
+| 1      | Josh   | 1               | 1    | Sales       |
+| 2      | Ruth   | 2               | 2    | Marketing   |
+| <null> | <null> | <null>          | 3    | Engineering |
++--------+--------+-----------------+------+-------------+
+```
+
+Since there is no match for the condition on `Engineering` the output includes a row with null values from the `employee` table for that row.
+
+##### JSDB example
+
+This same call in our database looks like this:
+
+```javascript
+employee = FROM('employee');
+department = FROM('department');
+result = RIGHT_JOIN( employee, department, (c) => c["employee.department_id"] === c["department.id"] );
+table(result);
+```
+
+The results are:
+
+```
+┌───────────────┬─────────────────┬─────────────┬───────────────┬────────────────────────┐
+│ department.id │ department.name │ employee.id │ employee.name │ employee.department_id │
+├───────────────┼─────────────────┼─────────────┼───────────────┼────────────────────────┤
+│       1       │      Sales      │      1      │     Josh      │           1            │
+│       2       │    Marketing    │      2      │     Ruth      │           2            │
+│       3       │   Engineering   │    null     │     null      │          null          │
+└───────────────┴─────────────────┴─────────────┴───────────────┴────────────────────────┘
+```
+
+The columns are differently ordered from PostgreSQL but the result is the same.
+
+## RIGHT_JOIN Implementation
 
 `RIGHT_JOIN(a,b, pred)`: right join takes two tables and a predicate. Result will be a table which includes the cross
 join of all rows which satisfy the predicate and which has no nulls in table b.
