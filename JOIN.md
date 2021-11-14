@@ -72,6 +72,124 @@ The implementation is simply a nested loop. We loop over the first table's rows 
 
 ## Inner Join
 
+An inner join operation returns the join of two tables where both sides are not null. An inner join is required to have a 
+
+For example:
+
+if your two tables look like:
+
+```
++------+--------+-----------------+
+| id   | name   | department_id   |
+|------+--------+-----------------|
+| 1    | Josh   | 1               |
+| 2    | Ruth   | 2               |
+| 3    | Greg   | <null>          |
++------+--------+-----------------+
+SELECT 3
+Time: 0.012s
+postgres@localhost:test> select * from department
++------+-------------+
+| id   | name        |
+|------+-------------|
+| 1    | Sales       |
+| 2    | Marketing   |
+| 3    | Engineering |
++------+-------------+
+SELECT 3
+Time: 0.010s
+postgres@localhost:test> select * from employee join department on department.id = employee.id group by department_id
+column "employee.id" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: select * from employee join department on department.id = em...
+               ^
+
+Time: 0.005s
+postgres@localhost:test> select * from employee join department on department.id = employee.id
++------+--------+-----------------+------+-------------+
+| id   | name   | department_id   | id   | name        |
+|------+--------+-----------------+------+-------------|
+| 1    | Josh   | 1               | 1    | Sales       |
+| 2    | Ruth   | 2               | 2    | Marketing   |
+| 3    | Greg   | <null>          | 3    | Engineering |
++------+--------+-----------------+------+-------------+
+SELECT 3
+Time: 0.012s
+postgres@localhost:test> select * from employee join department on department.id = employee.department_id
++------+--------+-----------------+------+-----------+
+| id   | name   | department_id   | id   | name      |
+|------+--------+-----------------+------+-----------|
+| 1    | Josh   | 1               | 1    | Sales     |
+| 2    | Ruth   | 2               | 2    | Marketing |
++------+--------+-----------------+------+-----------+
+SELECT 2
+Time: 0.011s
+postgres@localhost:test> select * from employee left join department on department.id = employee.department_id
++------+--------+-----------------+--------+-----------+
+| id   | name   | department_id   | id     | name      |
+|------+--------+-----------------+--------+-----------|
+| 1    | Josh   | 1               | 1      | Sales     |
+| 2    | Ruth   | 2               | 2      | Marketing |
+| 3    | Greg   | <null>          | <null> | <null>    |
++------+--------+-----------------+--------+-----------+
+SELECT 3
+Time: 0.011s
+postgres@localhost:test> select * from employee right join department on department.id = employee.department_id
++--------+--------+-----------------+------+-------------+
+| id     | name   | department_id   | id   | name        |
+|--------+--------+-----------------+------+-------------|
+| 1      | Josh   | 1               | 1    | Sales       |
+| 2      | Ruth   | 2               | 2    | Marketing   |
+| <null> | <null> | <null>          | 3    | Engineering |
++--------+--------+-----------------+------+-------------+
+SELECT 3
+Time: 0.011s
+postgres@localhost:test> select * from employee outer join department on department.id = employee.department_id
+syntax error at or near "outer"
+LINE 1: select * from employee outer join department on department.i...
+                               ^
+
+Time: 0.005s
+postgres@localhost:test> select * from employee full outer join department on department.id = employee.department_id
++--------+--------+-----------------+--------+-------------+
+| id     | name   | department_id   | id     | name        |
+|--------+--------+-----------------+--------+-------------|
+| 1      | Josh   | 1               | 1      | Sales       |
+| 2      | Ruth   | 2               | 2      | Marketing   |
+| <null> | <null> | <null>          | 3      | Engineering |
+| 3      | Greg   | <null>          | <null> | <null>      |
++--------+--------+-----------------+--------+-------------+
+```
+
+
+
+
+
+```
+people:
+id | name | department_id 
+-------------------------
+1  | Josh | 1
+2  | Ruth | 2
+
+department:
+id | name
+---------------
+1  | Sales
+2  | Marketing
+```
+
+Then the cross join of these two tables would look like:
+
+```
+people.id | people.name | people.department_id | department.id | department.name 
+--------------------------------------------------------------------------------
+1         | Josh        | 1                    | 1             | Sales           
+1         | Josh        | 1                    | 2             | Marketing       
+2         | Ruth        | 2                    | 1             | Sales           
+2         | Ruth        | 2                    | 2             | Marketing       
+```
+
+
 `INNER_JOIN(a,b, pred)`: innerJoin takes two tables and a predicate. Result will be a table which includes the cross join of
 all rows which satisfy the predicate and have no null elements. The predicate has the signature `(a,b) => boolean` and should
 return true for all rows which should be in the resulting table.
