@@ -52,7 +52,7 @@ Here is the cross join of the above two tables (with full column names):
 
 If we were to do an inner join now using the condition `employee.department_id = department.id` then only two rows would come back (see INNER JOIN). The left join however will include every row from the left table (employee) at least once with nulls for the right table if nothing can be found to match.
 
-##### PostgreSQL example
+#### PostgreSQL example
 
 In PosgreSQL a LEFT JOIN on these tables looks like:
 
@@ -75,7 +75,7 @@ The result is:
 
 In the inner join, Greg is shown in this output even though the condition did not match any rows from the cross join. `<null>` is shown for all columns in the right column in this case.
 
-##### JSDB example
+#### JSDB example
 
 This same call in our database looks like this:
 

@@ -56,7 +56,7 @@ If we want to know the name of the department each employee is in then we want o
 
 Before you go on, look at the above table and pick out the rows where `employee.department_id` matches the `department.id` column.
 
-##### PostgeSQL example
+#### PostgeSQL example
 
 In PostgreSQL an INNER JOIN on these tables looks like:
 
@@ -77,7 +77,7 @@ The result is:
 ```
 
 
-##### JSDB example
+#### JSDB example
 
 This same call in our database looks like this:
 

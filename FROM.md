@@ -2,13 +2,15 @@
 
 The FROM clause is used to pick a table from which to select data. It accepts a single table name and returns the table from the database.
 
-The method is very simple:
+The implementation is very simple:
 
 ```javascript
 function FROM(tableName) {
   return database.tables[tableName];
 }
 ```
+
+Tables in our system are stored by name in a `database.tables` object. The requested table is looked up and returned.
 
 ### What about FROM multiple tables?
 

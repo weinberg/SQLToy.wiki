@@ -30,7 +30,7 @@ department
 
 Note that the department table has a value (Engineering) which is not referenced by any `employee.department_id`.
 
-##### PostgreSQL example
+#### PostgreSQL example
 
 In PosgreSQL a RIGHT JOIN on these tables looks like:
 
@@ -48,7 +48,7 @@ SELECT * FROM employee RIGHT JOIN department on employee.department_id = departm
 
 Since there is no match for the condition on `Engineering` the output includes a row with null values from the `employee` table for that row.
 
-##### JSDB example
+#### JSDB example
 
 This same call in our database looks like this:
 
