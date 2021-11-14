@@ -128,14 +128,15 @@ const LEFT_JOIN = (a, b, pred) => {
     } else {
       // we did not find a match so create a row with values from a and nulls for b
 
-      // values from a
       let aValues = {};
+      let bValues = {};
+
+      // values from a
       for (const key in aRow) {
         aValues[`${a.name}.${key}`] = aRow[key];
       }
 
       // nulls for b
-      let bValues = {};
       for (const key in b.rows[0]) {
         bValues[`${b.name}.${key}`] = null;
       }

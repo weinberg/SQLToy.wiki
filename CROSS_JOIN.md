@@ -63,20 +63,23 @@ const CROSS_JOIN = (a, b) => {
   for (const x of a.rows) { // loop over rows in table a
     for (const y of b.rows) { // loop over rows in table b
       const row = {};
-      
+
       // for each column in a, create a column in the ouput
-      for (const k of Object.keys(x)) {
+      for (const k in x) {
         const columnName = a.name ? `${a.name}.${k}` : k;
         row[columnName] = x[k];
       }
-      
+
       // for each column in b, create a column in the ouput
-      for (const k of Object.keys(y)) {
+      for (const k in y) {
         const columnName = b.name ? `${b.name}.${k}` : k;
         row[columnName] = y[k];
       }
-      
+
+      // Store an array of the two columns used to make up this new row.
+      // This is used in LEFT_JOIN and RIGHT_JOIN.
       row._tableRows = [x, y];
+
       result.rows.push(row);
     }
   }
