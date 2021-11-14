@@ -1,3 +1,5 @@
+# From
+
 The FROM clause is used to pick a table from which to select data. It accepts a single table name and returns the table from the database.
 
 The method is very simple:

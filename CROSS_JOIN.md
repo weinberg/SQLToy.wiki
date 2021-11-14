@@ -1,10 +1,10 @@
-# CROSS JOIN
+# Cross Join
 
 ***A cross product (aka cartesian product) of the two tables without any filtering condition.***
 
-The first Join to consider in our database is a cross join. What is a cross join? Well it's every possible combination of rows from the first table and rows from the second table. A cross join is the starting point for all other joins.
+The first Join to consider in our database is a cross join because it is the starting point for all other joins. What is a cross join? It's every possible combination of rows from the first table and rows from the second table. 
 
-For example if your two tables look like this:
+For example if two tables look like:
 
 ```
 employee
@@ -13,7 +13,7 @@ employee
 |------+--------+-----------------|
 | 1    | Josh   | 1               |
 | 2    | Ruth   | 2               |
-| 3    | Greg   | <null>          |
+| 3    | Greg   | 5               |
 +------+--------+-----------------+
 
 department
@@ -38,23 +38,23 @@ Then the cross join of these two tables would look like:
 | 2    | Ruth   | 2               | 1    | Sales       |
 | 2    | Ruth   | 2               | 2    | Marketing   |
 | 2    | Ruth   | 2               | 3    | Engineering |
-| 3    | Greg   | <null>          | 1    | Sales       |
-| 3    | Greg   | <null>          | 2    | Marketing   |
-| 3    | Greg   | <null>          | 3    | Engineering |
+| 3    | Greg   | 5               | 1    | Sales       |
+| 3    | Greg   | 5               | 2    | Marketing   |
+| 3    | Greg   | 5               | 3    | Engineering |
 +------+--------+-----------------+------+-------------+
 ```
 
-Every entry in employee is paired with every entry in department without any concern for semantic meaning. "Cross joins don't care." This is in contrast to all other joins which do "care" in the sense that they accept a condition and will only return rows which "make sense" according to the condition. More on that later!
+Every entry in employee is paired with every entry in department without any concern for semantic meaning. Note there are rows which combine Josh with the Marketing department and Ruth with the Sales department. This is because a cross join provides every possible combination. This is in contrast to all other joins which accept a condition and will only return rows which "make sense" according to the condition. More on that later!
 
 For now just remember that a cross join has no filter and therefore returns all possible combinations of rows and is the starting point for other joins which do have a filter.
 
 For a good discussion of this see https://medium.com/basecs/set-theory-the-method-to-database-madness-5ec4b4f05d79 .
 
-# CROSS_JOIN Implementation
+## CROSS_JOIN Implementation
 
-`CROSS_JOIN(a,b)`: takes two tables and returns a table which includes a cross join of all rows
+`CROSS_JOIN(a,b)` takes two tables and returns a table which includes a cross join of all rows
 
-```
+```javascript
 const CROSS_JOIN = (a, b) => {
   const result = {
     name: '',
