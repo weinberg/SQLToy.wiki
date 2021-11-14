@@ -10,7 +10,7 @@ function FROM(tableName) {
 
 ### What about FROM multiple tables?
 
-In traditional SQL you can list multiple tables (and subqueries) after the FROM keyword. Multiple tables in the FROM clause are treated as if they were cross joined. For example:
+In traditional SQL you can list multiple tables (and subqueries) after the FROM keyword. Multiple tables in the FROM clause are treated as if they were cross joined. For example in PostgreSQL:
 
 ```SQL
 CREATE TABLE test1 (c char);
@@ -32,7 +32,7 @@ SELECT * FROM test1, test2;
 
 In our database we support this with the CROSS_JOIN method. For example:
 
-```
+```javascript
 let test1 = CREATE_TABLE('test1');
 let test2 = CREATE_TABLE('test2');
 INSERT_INTO('test1',{ c: 'A' });
@@ -53,7 +53,5 @@ table(result);
 ```
 
 
-Subqueries are also possible by just joining on a separately prepared table. So for simplicity sake we only accept a single table argument in the FROM method.
-
-Therefore the method is very simple:
+Subqueries are also possible by just joining on a separately prepared table. 
 
