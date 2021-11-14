@@ -1,6 +1,6 @@
 # The database does not execute a query in the order it is written
 
-SQL queries are made up of operations. These operations must be written in a specific order to be valid SQL. This is the **lexical** order of the query. The **logical** order is the order in which the database applies the operations when executing the query. This is a different order.
+SQL queries are made up of operations. These operations must be written in a specific order to be valid SQL. This is the ***lexical*** order of the query. The ***logical*** order is the order in which the database applies the operations when executing the query. This is a different order.
 
 [[/images/query-vs-execution-order.png|Query vs Execution Order]]
 
