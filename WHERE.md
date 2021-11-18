@@ -33,7 +33,7 @@ SELECT * FROM employee WHERE department_id = 1;
 +------+--------+-----------------+
 ```
 
-In JSDB:
+In SQLToy:
 
 ```javascript
 employee = FROM('employee');

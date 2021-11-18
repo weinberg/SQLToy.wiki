@@ -77,7 +77,7 @@ The result is:
 ```
 
 
-#### JSDB example
+#### SQLToy example
 
 This same call in our database looks like this:
 

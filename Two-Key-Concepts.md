@@ -33,7 +33,7 @@ SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
 
 And here is our implementation:
 
-##### JSDB
+##### SQLToy
 ```javascript
 let result;
 result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);
@@ -56,6 +56,6 @@ Now for our second Key Concept...
 
 This means that a JOIN between two tables can be considered to generate a new table on which the rest of the query's operations will act. A GROUP BY query will generate a new table with the grouped columns as its output. Essentially SQL processing can be thought of as a pipeline which takes tables in and puts tables out.
 
-See how in the JSDB query above we are taking the result of each operation and passing it in as an argument to the next? This is the table pipeline. Tables in, tables out.
+See how in the SQLToy query above we are taking the result of each operation and passing it in as an argument to the next? This is the table pipeline. Tables in, tables out.
 
 With these two concepts under our belt we can now begin to actually implement our database.

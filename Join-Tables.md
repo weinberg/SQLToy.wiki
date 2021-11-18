@@ -76,7 +76,7 @@ SELECT people.name, club.name FROM people
 
 We selected just the two name columns (and sorted by people.name to make the output nicer).
 
-In JSDB this is done the same way:
+In SQLToy this is done the same way:
 
 ```javascript
 employee = FROM('employee');

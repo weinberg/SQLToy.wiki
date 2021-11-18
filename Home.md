@@ -53,7 +53,7 @@ SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
 +----------+--------------------+---------+|
 ```
 
-##### JSDB
+##### SQLToy
 ```javascript
 let result;
 result = JOIN(employee, employee_charity_group, (c) => c["employee_charity_group.A"] === c["employee.id"]);

@@ -75,7 +75,7 @@ The result is:
 
 In the inner join, Greg is shown in this output even though the condition did not match any rows from the cross join. `<null>` is shown for all columns in the right column in this case.
 
-#### JSDB example
+#### SQLToy example
 
 This same call in our database looks like this:
 
