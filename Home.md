@@ -1,4 +1,4 @@
-[[/images/toyEngine.jpg|Plastic Engine]]
+# SQLToy
 
 A great way to learn how something works is to build it yourself. In this case you will learn how a SQL database works by building one!
 
