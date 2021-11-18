@@ -50,4 +50,8 @@ Results:
 └────┴────────┴───────────────┘
 ```
 
-The where clause is applied after any JOIN operations.
+The where clause is applied after any join operations according to the SQL order of operations. This means the where clause can refer to columns from any joined tables. In this case the join will prefix the table name onto the column name and the where clause should use the `table.column` syntax to reference the column.
+
+For example:
+
+
