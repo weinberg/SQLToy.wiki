@@ -1,4 +1,4 @@
-### JSDB
+### SQLToy
 
 Learn SQL by implementing a SQL database in Javascript
 
