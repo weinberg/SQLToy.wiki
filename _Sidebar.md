@@ -19,3 +19,4 @@ Learn SQL by implementing a SQL database in Javascript
 15. [ORDER_BY](https://github.com/weinberg/SQLToy/wiki/ORDER_BY)
 16. [OFFSET](https://github.com/weinberg/SQLToy/wiki/OFFSET)
 17. [LIMIT](https://github.com/weinberg/SQLToy/wiki/LIMIT)
+18. [Subqueries](https://github.com/weinberg/SQLToy/wiki/Subqueries)
