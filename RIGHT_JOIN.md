@@ -85,3 +85,8 @@ const RIGHT_JOIN = (a, b, pred) => {
 ```
 
 The implementation just calls LEFT_JOIN with the tables reversed.
+
+***
+
+### Next Section: [Join Tables](https://github.com/weinberg/SQLToy/wiki/Join-Tables)
+

@@ -60,4 +60,6 @@ See how in the SQLToy query above we are taking the result of each operation and
 
 With these two concepts under our belt we can now begin to actually implement our database.
 
-Next section: [FROM](https://github.com/weinberg/SQLToy/wiki/FROM)
+***
+
+### Next section: [FROM](https://github.com/weinberg/SQLToy/wiki/FROM)

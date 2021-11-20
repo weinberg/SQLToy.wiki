@@ -115,3 +115,7 @@ const INNER_JOIN = (a, b, pred) => {
 ```
 
 The implementation returns a new table with rows from the cross join filtered using the standard `Array.prototype.filter()` method.
+
+***
+
+### Next Section: [LEFT_JOIN](https://github.com/weinberg/SQLToy/wiki/LEFT_JOIN)

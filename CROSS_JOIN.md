@@ -91,3 +91,6 @@ Since in our database all of our operations take in tables and generate new tabl
 
 The implementation to populate this result table is simply a nested loop. We loop over the first table's rows and for every row we then loop over every row in the second table. We then add all the columns from each table into a new row which gets pushed onto the output table. For column names in the new table we concatenate the table name and the column name like `table.column` so that we can refer to these columns when filtering.
 
+***
+
+### Next Section: [INNER_JOIN](https://github.com/weinberg/SQLToy/wiki/INNER_JOIN)

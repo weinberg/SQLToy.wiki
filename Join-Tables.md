@@ -107,3 +107,6 @@ The result:
 └───────────────┴──────────────────────┘
 ```
 
+***
+
+### Next Section: [WHERE](https://github.com/weinberg/SQLToy/wiki/WHERE)

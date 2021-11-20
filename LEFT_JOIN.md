@@ -152,3 +152,7 @@ const LEFT_JOIN = (a, b, pred) => {
 We start by getting the cross join of `a` and `b`. Then for each row of `a` we determine if any rows in the cross join match the predicate. If they do then add those rows to the output. If not then construct a new row with values from `a` and `null` for all the columns in `b`.
 
 We make use of our helper array `_tableRows` which is stored on the cross join. This makes it easier for us to process the cross join in chunks so we can get a count of matching rows for each `a`.
+
+***
+
+### Next Section: [RIGHT_JOIN](https://github.com/weinberg/SQLToy/wiki/RIGHT_JOIN)

@@ -59,4 +59,6 @@ table(result);
 
 Subqueries are also possible by just joining on a separately prepared table. 
 
-Next section: 4. [CROSS_JOIN](https://github.com/weinberg/SQLToy/wiki/CROSS_JOIN)
+***
+
+### Next section: 4. [CROSS_JOIN](https://github.com/weinberg/SQLToy/wiki/CROSS_JOIN)

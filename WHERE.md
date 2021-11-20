@@ -55,3 +55,6 @@ The where clause is applied after any join operations according to the SQL order
 For example:
 
 
+***
+
+Next section: [GROUP_BY](https://github.com/weinberg/SQLToy/wiki/GROUP_BY)
