@@ -82,3 +82,6 @@ Output:
 ```
 
 Save for some formatting, the results are the same.
+
+Next section: [Key Concepts](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts)
+

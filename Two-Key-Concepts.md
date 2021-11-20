@@ -59,3 +59,5 @@ This means that a JOIN between two tables can be considered to generate a new ta
 See how in the SQLToy query above we are taking the result of each operation and passing it in as an argument to the next? This is the table pipeline. Tables in, tables out.
 
 With these two concepts under our belt we can now begin to actually implement our database.
+
+Next section: [FROM](https://github.com/weinberg/SQLToy/wiki/FROM)

@@ -44,7 +44,7 @@ Then the cross join of these two tables would look like:
 +------+--------+-----------------+------+-------------+
 ```
 
-Every entry in employee is paired with every entry in department without any concern for semantic meaning. Note there are rows which combine Josh with the Marketing department and Ruth with the Sales department. This is because a cross join provides every possible combination. This is in contrast to all other joins which accept a condition and will only return rows which "make sense" according to the condition. More on that later!
+Every entry in employee is paired with every entry in department without any concern for semantic meaning. Note there are rows which associate Josh with the Marketing department and Ruth with the Sales department even though they aren't "in" those departments. This is because a cross join just provides every possible combination. This is in contrast to all other joins which accept a condition and will only return rows which "make sense" according to that condition. More on that later!
 
 For now just remember that a cross join has no filter and therefore returns all possible combinations of rows and is the starting point for other joins which do have a filter.
 
