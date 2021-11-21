@@ -2,7 +2,7 @@
 
 ***A cross product (aka cartesian product) of the two tables without any filtering condition.***
 
-The first Join to consider in our database is a cross join because it is the starting point for all other joins. What is a cross join? It's every possible combination of rows from the first table and rows from the second table. 
+The first Join to consider in our database is a cross join because it is the starting point for all other joins. What is a cross join? It's every possible combination of rows from the first table with rows from the second table. 
 
 For example if two tables look like:
 
