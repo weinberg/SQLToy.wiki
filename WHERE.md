@@ -50,13 +50,43 @@ Results:
 └────┴────────┴───────────────┘
 ```
 
-The where clause is applied after any join operations according to the SQL order of operations. This means the where clause can refer to columns from any joined tables. In this case the join will prefix the table name onto the column name and the where clause should use the `table.column` syntax to reference the column.
+### Where on Joined tables
 
-For example:
+The where clause is applied after any join operations according to the [SQL order of operations](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts). Therefore the where clause can refer to columns from any joined tables. Join will prefix the table name onto the column name and the where clause should use the `table.column` syntax to reference the column.
+
+For example this SQL query:
+
+```sql
+SELECT * FROM employee
+  JOIN employee_club ON employee_club.a = employee.id
+  JOIN club ON club.id = employee_club.b
+  WHERE salary > 150000 AND club.name = 'Cat Lovers';
+```
+
+Can be executed in SQLToy like:
+
+```javascript
+const employee = FROM('employee');
+const employee_club = FROM('employee_club');
+const club = FROM('club');
+result = INNER_JOIN(employee, employee_club, (c) => c["employee_club.a"] === c["employee.id"]);
+result = INNER_JOIN(result, club, (c) => c["club.id"] === c["employee_club.b"]);
+result = WHERE(result, r => r['employee.salary'] > 150000 && r['club.name'] === 'Cat Lovers');
+table(result);
+```
+
+Producing the following output:
 
 ```
-sql
+┌─────────────┬───────────────┬─────────────────┬────────────────────────┬─────────────────┬──────────────────────────┬──────────────────────────┬──────────────────┬────────────────────┐
+│ employee.id │ employee.name │ employee.salary │ employee.department_id │ employee.status │ employee_club.a          │ employee_club.b          │ club.id          │ club.name          │
+├─────────────┼───────────────┼─────────────────┼────────────────────────┼─────────────────┼──────────────────────────┼──────────────────────────┼──────────────────┼────────────────────┤
+│      2      │     Jane      │     160000      │           2            │     active      │            2             │            1             │        1         │     Cat Lovers     │
+│      4      │    Elliot     │     180000      │           1            │     active      │            4             │            1             │        1         │     Cat Lovers     │
+└─────────────┴───────────────┴─────────────────┴────────────────────────┴─────────────────┴──────────────────────────┴──────────────────────────┴──────────────────┴────────────────────┘
 ```
+
+The where clause references two columns from joined tables: `employee.salary` and `club.name`, using their values to filter the results.
 
 ***
 
