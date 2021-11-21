@@ -54,6 +54,9 @@ The where clause is applied after any join operations according to the SQL order
 
 For example:
 
+```
+sql
+```
 
 ***
 
