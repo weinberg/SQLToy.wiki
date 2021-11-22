@@ -35,11 +35,13 @@ SELECT department_id, COUNT(*) FROM employee GROUP BY department_id;
 +-----------------+---------+
 ```
 
-The `GROUP BY` clause tells the database to return a new table with a single row for every distinct department_id. This means that all other columns are gone. You cannot reference the name column directly after doing a `GROUP BY department_id` because the resulting table only has a `department_id` column. Then how did we get our count? By using an aggregate function.
+This `GROUP BY` operation returns a new table with a single row for every distinct department_id. So every row with department_id 1 is collapsed into a single row and every row with department_id 2 is collapsed into another single row. In addition to collapsing rows, this new table only includes columns for the group by columns. In this case that means there is only one column: `department_id`. Then the `COUNT(*)` operation summarizes the grouped data in each row by counting how many rows are in the group. `COUNT(*)` adds a new column onto the table to report the result of this aggregation and calls it `count`.
 
-After a `GROUP BY` the only columns left are the columns used for the grouping. However the database remembers which rows went into each group. An aggregate function can peer into the groups and see what makes them up. We cannot return a separate row for individual group members after doing a `GROUP BY` but the aggregate function can look at the members of a group and add columns to the output which summarize the grouped data.
+Note that since the new table that `GROUP BY` creates only has a column for each of the group by columns you cannot reference any other columns in later operations. For example you cannot use `name` in the select clause of this query because no `name` column exists. This is the source of the common SQL error `column "name" must appear in the GROUP BY clause or be used in an aggregate function`.
 
-For example, the `COUNT(*)` operator is an aggregate function. It looks at the data that went into each group and outputs a table with a new column containing a count of how many rows were condensed into that group.
+Said another way: After a `GROUP BY` the only columns left are the columns used for the grouping. However the database remembers which rows went into each group. Aggregate functions can peer into each group and see what makes it up.
+
+The `COUNT(*)` operator is an aggregate function. It looks at the data that went into each group and outputs a table with a new column containing a count of how many rows were condensed into that group.
 
 Let's look at another example:
 
