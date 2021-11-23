@@ -155,9 +155,136 @@ SELECT department_id, role, COUNT(*), ARRAY_AGG(name) FROM employee GROUP BY dep
 +-----------------+---------+---------+--------------------------+
 ```
 
-When `GROUP BY` is given more than one column it groups rows based on the values of all the columns. So rows with department_id: 1 and role: Manager are put into one group. Rows with department_id: 1 and role: Worker go into a separate group.
+When `GROUP BY` is given more than one column it groups rows based on the values of all the columns. So rows with department_id: 1 and role: Manager are put into one group. Rows with `department_id: 1` and `role: Worker` go into a separate group.
 
 Now we can see that there are 3 Managers and 1 Worker in department 1. Look out Josh, I think you are about to get reassigned!
 
+In SQLToy this works the same way:
+
+```javascript
+employee = FROM('employee');
+result = GROUP_BY(employee, ['department_id','role']);
+result = COUNT(result, '*');
+result = ARRAY_AGG(result, 'name');
+result = SELECT(result, ['department_id','role','COUNT(*)','ARRAY_AGG(name)']);
+```
+
+Note that we passed both `department_id` and `role` into `GROUP_BY`. With the result:
+
+```
+┌───────────────┬───────────┬──────────┬──────────────────────────┐
+│ department_id │   role    │ COUNT(*) │     ARRAY_AGG(name)      │
+├───────────────┼───────────┼──────────┼──────────────────────────┤
+│       1       │  Manager  │    3     │  ["Josh","Dan","Janet"]  │
+│       1       │  Worker   │    1     │         ["Jake"]         │
+│       2       │  Manager  │    1     │        ["Alice"]         │
+│       2       │  Worker   │    2     │     ["Ruth","John"]      │
+└───────────────┴───────────┴──────────┴──────────────────────────┘
+```
+
 ## GROUP_BY Implementation
+
+Like all operations `GROUP_BY` takes a table in as an argument. Additionally it accepts an array of grouping columns. It returns a new table with rows for each group. Additionally in each row of the output it includes a "hidden" property `_groupedRows` which holds a list of references to the rows from the input table which are grouped into this row. That hidden property is used by the aggregate functions when they need to summarize the grouped data.
+
+For example, here is a sample output table which `GROUP_BY` generates:
+
+```JSON
+  {
+    "name": "employee",
+    "rows": [
+    {
+      "_groupedRows": [
+        {
+          "id": 1,
+          "name": "Josh",
+          "department_id": 1,
+          "role": "Manager"
+        },
+        {
+          "id": 3,
+          "name": "Jake",
+          "department_id": 1,
+          "role": "Worker"
+        },
+        {
+          "id": 6,
+          "name": "Dan",
+          "department_id": 1,
+          "role": "Manager"
+        },
+        {
+          "id": 7,
+          "name": "Janet",
+          "department_id": 1,
+          "role": "Manager"
+        }
+      ],
+      "department_id": 1
+    },
+    {
+      "_groupedRows": [
+        {
+          "id": 2,
+          "name": "Ruth",
+          "department_id": 2,
+          "role": "Worker"
+        },
+        {
+          "id": 4,
+          "name": "John",
+          "department_id": 2,
+          "role": "Worker"
+        },
+        {
+          "id": 5,
+          "name": "Alice",
+          "department_id": 2,
+          "role": "Manager"
+        }
+      ],
+      "department_id": 2
+    }
+  ]
+}
+```
+
+The table is named `employee` which is copied from the input table. There is one row for each group and the grouping keys for that row are standard column properties on the row. So the first row has `department_id: 1` because all the rows in that group had that department_id. In addition you can see the `_groupedRows` property which is an array of the source rows which went into that group.
+
+Implementation:
+
+```javascript
+const GROUP_BY = (table, groupBys) => {
+  const keyRows = {};
+  for (const row of table.rows) {
+    // make key out of all groupby values for this row separated by unit separator
+    let key = groupBys.map(groupBy => row[groupBy]).join(US);
+    if (!keyRows[key]) {
+      keyRows[key] = [];
+    }
+    keyRows[key].push({...row}); // push a copy
+  }
+
+  const resultRows = [];
+  for (const key in keyRows) {
+    const resultRow = {
+      _groupedRows: keyRows[key]
+    };
+    for (const groupBy of groupBys) {
+      resultRow[groupBy] = keyRows[key][0][groupBy]; // take the grouped value from the first entry in keyrows
+    }
+    resultRows.push(resultRow);
+  }
+
+  return {
+    name: table.name,
+    rows: resultRows
+  }
+}
+```
+
+The implementation makes use of an object to store the groups of rows. The index into this object is a composite key made up the values from the grouping columns in the current row. A composite key is a key made up of multiple values. This is how we handle multiple group by keys.
+
+When implementing composite keys into a javascript object we must handle the following case. Say we are grouping by two columns and in one column the value is `A` and in the second the value is `BC`. The easiest way to make a composite key is just to concatenate them and use `ABC` as our key. This fails in the case where another row has `AB` for the first column and `C` for the second. This concatenation approach will generate the same composite key `ABC` for both columns and the collision will result in grouping rows which are not supposed to be grouped.
+
+To handle collisions we concatenate keys but separate them with a [Unit Separator](https://en.wikipedia.org/wiki/Unit_separator). This is a special Unicode character specifically reserved for this purpose. This character is invisible but if we represent it with `␟` then the two composite keys from above would be `A␟BC` and `AB␟C` which will not collide.
 
