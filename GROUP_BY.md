@@ -184,27 +184,21 @@ Note that we passed both `department_id` and `role` into `GROUP_BY`. With the re
 
 ## GROUP_BY Implementation
 
-Like all operations `GROUP_BY` takes a table in as an argument. Additionally it accepts an array of grouping columns. It returns a new table with rows for each group. Additionally in each row of the output it includes a "hidden" property `_groupedRows` which holds a list of references to the rows from the input table which are grouped into this row. That hidden property is used by the aggregate functions when they need to summarize the grouped data.
+Like all SQLToy operations `GROUP_BY` takes a table in as an argument. Additionally it accepts an array of grouping columns and it returns a new table with one row for each group. In each row of the output it includes a "hidden" property `_groupRows` which holds a list of copies of the rows from the input table which were grouped into the row. That hidden property is used by the aggregate functions when they need to summarize the grouped data.
 
-For example, here is a sample output table which `GROUP_BY` generates:
+For example, here is a the output table which `GROUP_BY` generates for the call shown above:
 
 ```JSON
-  {
-    "name": "employee",
-    "rows": [
+{
+  "name": "employee",
+  "rows": [
     {
-      "_groupedRows": [
+      "_groupRows": [
         {
           "id": 1,
           "name": "Josh",
           "department_id": 1,
           "role": "Manager"
-        },
-        {
-          "id": 3,
-          "name": "Jake",
-          "department_id": 1,
-          "role": "Worker"
         },
         {
           "id": 6,
@@ -219,10 +213,11 @@ For example, here is a sample output table which `GROUP_BY` generates:
           "role": "Manager"
         }
       ],
-      "department_id": 1
+      "department_id": 1,
+      "role": "Manager"
     },
     {
-      "_groupedRows": [
+      "_groupRows": [
         {
           "id": 2,
           "name": "Ruth",
@@ -234,7 +229,25 @@ For example, here is a sample output table which `GROUP_BY` generates:
           "name": "John",
           "department_id": 2,
           "role": "Worker"
-        },
+        }
+      ],
+      "department_id": 2,
+      "role": "Worker"
+    },
+    {
+      "_groupRows": [
+        {
+          "id": 3,
+          "name": "Jake",
+          "department_id": 1,
+          "role": "Worker"
+        }
+      ],
+      "department_id": 1,
+      "role": "Worker"
+    },
+    {
+      "_groupRows": [
         {
           "id": 5,
           "name": "Alice",
@@ -242,13 +255,14 @@ For example, here is a sample output table which `GROUP_BY` generates:
           "role": "Manager"
         }
       ],
-      "department_id": 2
+      "department_id": 2,
+      "role": "Manager"
     }
   ]
 }
 ```
 
-The table is named `employee` which is copied from the input table. There is one row for each group and the grouping keys for that row are standard column properties on the row. So the first row has `department_id: 1` because all the rows in that group had that department_id. In addition you can see the `_groupedRows` property which is an array of the source rows which went into that group.
+The table is named `employee` which is copied from the input table. There is one row for each group and the grouping keys for that row are standard column properties on the row. So the first row has `department_id: 1` and `role: Manager` because all the rows in that group have that department_id and role. In addition you can see the `_groupRows` property which is an array of the source rows which went into that group.
 
 Implementation:
 
@@ -256,18 +270,17 @@ Implementation:
 const GROUP_BY = (table, groupBys) => {
   const keyRows = {};
   for (const row of table.rows) {
-    // make key out of all groupby values for this row separated by unit separator
-    let key = groupBys.map(groupBy => row[groupBy]).join(US);
+    let key = groupBys.map(groupBy => row[groupBy]).join(US); // composite key
     if (!keyRows[key]) {
       keyRows[key] = [];
     }
-    keyRows[key].push({...row}); // push a copy
+    keyRows[key].push({...row}); // push a copy of the current row into it's group
   }
 
   const resultRows = [];
   for (const key in keyRows) {
     const resultRow = {
-      _groupedRows: keyRows[key]
+      _groupRows: keyRows[key]
     };
     for (const groupBy of groupBys) {
       resultRow[groupBy] = keyRows[key][0][groupBy]; // take the grouped value from the first entry in keyrows
@@ -282,9 +295,16 @@ const GROUP_BY = (table, groupBys) => {
 }
 ```
 
-The implementation makes use of an object to store the groups of rows. The index into this object is a composite key made up the values from the grouping columns in the current row. A composite key is a key made up of multiple values. This is how we handle multiple group by keys.
+The implementation uses two consecutive loops. The first loops over the input table rows and groups them based on the groupBy columns. The second goes over the groups and builds the output table with a row for each group and the `_groupRows` property which contains a copy of all rows in the group.
 
-When implementing composite keys into a javascript object we must handle the following case. Say we are grouping by two columns and in one column the value is `A` and in the second the value is `BC`. The easiest way to make a composite key is just to concatenate them and use `ABC` as our key. This fails in the case where another row has `AB` for the first column and `C` for the second. This concatenation approach will generate the same composite key `ABC` for both columns and the collision will result in grouping rows which are not supposed to be grouped.
+While building groups we make use of an object to store the groups of rows. The index into this object is a composite key made up of the values from the grouping columns in the current row. A composite key is a key made up of multiple values. This is how we handle multiple group by keys.
+
+When using composite keys on a javascript object we must handle the following case. Say we are grouping by two columns and in one column the value is `A` and in the second the value is `BC`. The easiest way to make a composite key is just to concatenate them and use `ABC` as our key. This fails in the case where another row has `AB` for the first column and `C` for the second. This concatenation approach will generate the same composite key `ABC` for both columns and the resulting collision will group rows which are not supposed to be grouped.
 
 To handle collisions we concatenate keys but separate them with a [Unit Separator](https://en.wikipedia.org/wiki/Unit_separator). This is a special Unicode character specifically reserved for this purpose. This character is invisible but if we represent it with `␟` then the two composite keys from above would be `A␟BC` and `AB␟C` which will not collide.
 
+Once the second loop completes the output table is built and we just return it.
+
+***
+
+### Next section: [Aggregate Functions](https://github.com/weinberg/SQLToy/wiki/Aggregate-Functions)
