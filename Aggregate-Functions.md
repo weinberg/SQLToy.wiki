@@ -87,7 +87,7 @@ const ARRAY_AGG = (table, column) => {
 }
 ```
 
-Taking `ARRAY_AGG` as an example we see it called `aggregateHelper` with the table and column which is to be aggregated. The third parameter is a label to use as part of the resulting column name. The last argument is the `aggFunc` which takes an array of values and summarizes them. In this case it just stringifies the array.
+Taking `ARRAY_AGG` as an example we see it calls `aggregateHelper` with the table and column to be aggregated. The third parameter is a label for the resulting column name. The last argument is the `aggFunc` which takes an array of values and summarizes them. In this case it just stringifies the array.
 
 The `aggregateHelper` loops over all the rows of the input table and for each row creates a `pick` array which contains the values for the requested column from all the rows in the group. This makes use of the `_groupRows` "hidden" column as described in [GROUP_BY](https://github.com/weinberg/SQLToy/wiki/GROUP_BY). Once this array is built it then creates a new output column using the `aggName` and `(column)` for the column name. This ends up looking like `ARRAY_AGG(score)` in our example. The value for this column is the result of calling the `aggFunc()` callback.
 
