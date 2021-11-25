@@ -8,7 +8,7 @@ See LEFT_JOIN for a detailed description of how this works.
 
 For example, using the following tables:
 
-```sql
+```
 employee
 +------+--------+-----------------+
 | id   | name   | department_id   |

@@ -6,7 +6,7 @@ A left join operation is similar to an inner join in that it filters the cross j
 
 For example, using the following tables:
 
-```sql
+```
 employee
 +------+--------+-----------------+
 | id   | name   | department_id   |
@@ -34,7 +34,7 @@ Remember that all joins start with a cross join (logically speaking, in a real d
 
 Here is the cross join of the above two tables (with full column names):
 
-```sql
+```
 +---------------+-----------------+--------------------------+-----------------+-------------------+
 | employee.id   | employee.name   | employee.department_id   | department.id   | department.name   |
 |---------------+-----------------+--------------------------+-----------------+-------------------|

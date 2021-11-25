@@ -28,7 +28,7 @@ department
 
 Then the cross join of these two tables would look like:
 
-```sql
+```
 +------+--------+-----------------+------+-------------+
 | id   | name   | department_id   | id   | name        |
 |------+--------+-----------------+------+-------------|

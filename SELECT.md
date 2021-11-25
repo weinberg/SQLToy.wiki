@@ -89,8 +89,11 @@ A nice feature of the `SELECT` operation is aliasing. This allows you to re-name
 For example, we could change the SELECT from the previous example to:
 
 ```javascript
-result = SELECT(result, ['games.type', 'player.name', 'games.result'],
-                {'games.type': 'Game Type', 'player.name': 'Player Name', 'games.result': 'Win or Loss'});
+result = SELECT(result, ['games.type', 'player.name', 'games.result'], {
+                  'games.type': 'Game Type',
+                  'player.name': 'Player Name',
+                  'games.result': 'Win or Loss'
+                });
 ```
 
 And the result looks a bit more palatable:
