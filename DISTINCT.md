@@ -39,7 +39,6 @@ In SQLToy:
 const friends = FROM('friends');
 const result = DISTINCT(friends, ['state']);
 table(result);
-process.exit();
 ```
 
 ```
@@ -75,7 +74,6 @@ In SQLToy:
 const friends = FROM('friends');
 const result = DISTINCT(friends, ['city','state']);
 table(result);
-process.exit();
 ```
 
 ```
