@@ -74,5 +74,4 @@ const ORDER_BY = (table, rel) => {
 
 ***
 
-### Next Section: [ORDER_BY](https://github.com/weinberg/SQLToy/wiki/ORDER_BY)
-
+### Next Section: [OFFSET](https://github.com/weinberg/SQLToy/wiki/OFFSET)
