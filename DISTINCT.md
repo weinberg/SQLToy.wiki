@@ -90,7 +90,7 @@ table(result);
 
 # DISTINCT Implementation
 
-`DISTINCT` loops over the rows of the input table and creates a composite key on the values of each of the columns in `columns[]`. It uses the key to keep track of rows from the input table which have that key. Unlike `GROUP_BY`, `DISTINCT` does not need to store the list of rows in each group so it just stores a single row and for simplicity just overwrites it if a matching key is found.
+`DISTINCT` loops over the rows of the input table and creates a [Composite Key](https://github.com/weinberg/SQLToy/wiki/GROUP_BY#composite-keys) on the values of each of the columns in `columns[]`. It uses the key to keep track of rows from the input table which have that key. Unlike `GROUP_BY`, `DISTINCT` does not need to store the list of rows in each group so it just stores a single row and for simplicity just overwrites it if a matching key is found.
 
 Once the distinct rows have been collected in `_distinct` it loops over the keys of that table and creates one row in the output table using only the requested columns.
 
