@@ -121,4 +121,4 @@ const DISTINCT = (table, columns) => {
 
 ***
 
-### Next section: [ORDER_BY] (https://github.com/weinberg/SQLToy/wiki/ORDER_BY)
+### Next section: [ORDER_BY](https://github.com/weinberg/SQLToy/wiki/ORDER_BY)
