@@ -63,7 +63,7 @@ SELECT department_id, COUNT(*) FROM employee GROUP BY department_id;
 +-----------------+---------+
 ```
 
-#####Group By in SQLToy
+##### Group By in SQLToy
 
 In SQLToy we must reorder the query and call the operations explicitly. It looks like this:
 
@@ -296,6 +296,8 @@ const GROUP_BY = (table, groupBys) => {
 ```
 
 The implementation uses two consecutive loops. The first loops over the input table rows and groups them based on the groupBy columns. The second goes over the groups and builds the output table with a row for each group and the `_groupRows` property which contains a copy of all rows in the group.
+
+##### Composite keys
 
 While building groups we make use of an object to store the groups of rows. The index into this object is a composite key made up of the values from the grouping columns in the current row. A composite key is a key made up of multiple values. This is how we handle multiple group by keys.
 
