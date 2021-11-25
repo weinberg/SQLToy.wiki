@@ -6,14 +6,16 @@ SQL queries are made up of operations. These operations must be written in a spe
 
 Here is the logical sequence which is followed by a SQL database when processing a SELECT query:
 
-1. FROM and JOIN
-1. WHERE
-1. GROUP BY
-1. Aggregate Functions (COUNT, SUM, AVG, etc)
-1. HAVING
-1. SELECT
-1. ORDER BY
-1. LIMIT
+1. FROM
+2. JOIN
+3. WHERE
+4. GROUP BY
+5. Aggregate Functions (COUNT, SUM, AVG, etc)
+6. HAVING
+7. SELECT
+8. ORDER BY
+9. OFFSET
+10. LIMIT
 
 In our database all the SQL operations are represented by different Javascript functions. We don't have a parser (which would convert an actual SQL query string into an execution plan) so we will have to call the functions ourselves in the right order.
 
