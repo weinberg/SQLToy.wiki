@@ -143,7 +143,7 @@ table(result);
 
 Both `OFFSET()` and `LIMIT()` make use of built-in Javascript array methods so the implementation is very straightforward.
 
-`OFFSET()` uses `slice()` to return the array after a given row count:
+`OFFSET()` uses `slice()` to return the rows after a given offset:
 
 ```javascript
 const OFFSET = (table, offset) => {
