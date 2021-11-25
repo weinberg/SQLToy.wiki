@@ -83,6 +83,13 @@ Output:
 
 Save for some formatting, the results are the same.
 
+
+# License
+
+The code in SQLToy is licensed under [The MIT License](https://github.com/weinberg/SQLToy/blob/main/LICENSE).
+
+The text of the Wiki is licensed separately under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License]()
+
 ***
 
 ### Next section: [Key Concepts](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts)
