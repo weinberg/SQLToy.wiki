@@ -45,7 +45,9 @@ INSERT_INTO('test2',{ c: '1' });
 INSERT_INTO('test2',{ c: '2' });
 result = CROSS_JOIN(test1, test2);
 table(result);
+```
 
+```
 ┌─────────┬─────────┐
 │ test1.c │ test2.c │
 ├─────────┼─────────┤
@@ -55,7 +57,6 @@ table(result);
 │    B    │    2    │
 └─────────┴─────────┘
 ```
-
 
 Subqueries are also possible by just joining on a separately prepared table. 
 
