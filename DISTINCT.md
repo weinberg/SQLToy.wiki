@@ -92,27 +92,24 @@ process.exit();
 
 # DISTINCT Implementation
 
-`DISTINCT` loops over the rows of the input table and creates a composite key on the values of each of the columns in `columns[]`. It uses the key to populate an object which stores the column values for that row.
+`DISTINCT` loops over the rows of the input table and creates a composite key on the values of each of the columns in `columns[]`. It uses the key to keep track of rows from the input table which have that key. Unlike `GROUP_BY`, `DISTINCT` does not need to store the list of rows in each group so it just stores a single row and for simplicity just overwrites it if a matching key is found.
+
+Once the distinct rows have been collected in `_distinct` it loops over the keys of that table and creates one row in the output table using only the requested columns.
 
 ```javascript
 const DISTINCT = (table, columns) => {
-  const _colValuesByDistinct = {}
+  const _distinct = {}
   for (const row of table.rows) {
-    // make key out of all column values for this row separated by unit separator
+    // make composite key
     let key = columns.map(column => row[column]).join(US);
-    if (!_colValuesByDistinct[key]) {
-      _colValuesByDistinct[key] = {};
-    }
-    for (const col of columns) {
-      _colValuesByDistinct[key][col] = row[col]
-    }
+    _distinct[key] = row;
   }
 
   const newRows = [];
-  for (let key of Object.keys(_colValuesByDistinct)) {
+  for (let key in _distinct) {
     const newRow = {};
-    for (let i = 0; i < columns.length; i++) {
-      newRow[columns[i]] = _colValuesByDistinct[key][columns[i]]
+    for (let column of columns) {
+      newRow[column] = _distinct[key][column];
     }
     newRows.push(newRow);
   }
@@ -123,3 +120,7 @@ const DISTINCT = (table, columns) => {
   };
 }
 ```
+
+***
+
+### Next section: [ORDER_BY] (https://github.com/weinberg/SQLToy/wiki/ORDER_BY)
