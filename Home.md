@@ -28,9 +28,9 @@ SELECT(employee, ['name']);
 
 ## What can it do?
 
-As a preview, here’s a more complex query in both SQL and our Javascript SQL database.
+As a preview, here’s a more complex query in both PostgreSQL and SQLToy.
 
-##### SQL
+##### PostgreSQL
 ```SQL
 SELECT DISTINCT status, charity_group.name, COUNT(*) AS count FROM employee
   JOIN employee_charity_group 
