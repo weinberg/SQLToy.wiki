@@ -64,13 +64,13 @@ const CROSS_JOIN = (a, b) => {
     for (const y of b.rows) { // loop over rows in table b
       const row = {};
 
-      // for each column in a, create a column in the ouput
+      // for each column in a, create a column in the output
       for (const k in x) {
         const columnName = a.name ? `${a.name}.${k}` : k;
         row[columnName] = x[k];
       }
 
-      // for each column in b, create a column in the ouput
+      // for each column in b, create a column in the output
       for (const k in y) {
         const columnName = b.name ? `${b.name}.${k}` : k;
         row[columnName] = y[k];

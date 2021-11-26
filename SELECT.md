@@ -2,7 +2,7 @@
 
 ***Specifying the columns to be returned by the query***
 
-Contrary to what you might have thought, `SELECT` is one of the last operations in the [SQL Order of Operations](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts). This is logical when you consider it's role. `SELECT` basically just prepares a table for output. So any processing of data needs to happen before `SELECT` is invoked.
+Contrary to what you might have thought, `SELECT` is one of the last operations in the [SQL Order of Operations](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts). This is logical when you consider its role. `SELECT` basically just prepares a table for output. So any processing of data needs to happen before `SELECT` is invoked.
 
 For example:
 
@@ -52,7 +52,7 @@ Resulting in:
 │     Chess     │  Loss  │
 │   Checkers    │  Loss  │
 │    Dominos    │  Loss  │
-│  Battleshipt  │  Win   │
+│  Battleship   │  Win   │
 └───────────────┴────────┘
 ```
 
@@ -78,7 +78,7 @@ will give us values from the joined `player` table:
 │     Chess     │    Josh     │     Loss     │
 │   Checkers    │    Ruth     │     Loss     │
 │    Dominos    │    Ruth     │     Loss     │
-│  Battleshipt  │    Josh     │     Win      │
+│  Battleship   │    Josh     │     Win      │
 └───────────────┴─────────────┴──────────────┘
 ```
 
@@ -106,7 +106,7 @@ And the result looks a bit more palatable:
 │     Chess     │    Josh     │    Loss     │
 │   Checkers    │    Ruth     │    Loss     │
 │    Dominos    │    Ruth     │    Loss     │
-│  Battleshipt  │    Josh     │     Win     │
+│  Battleship   │    Josh     │     Win     │
 └───────────────┴─────────────┴─────────────┘
 ```
 
@@ -138,7 +138,7 @@ const SELECT = (table, columns, aliases = {}) => {
 }
 ```
 
-First we set up a lookup table of aliased column names in `colnames`. This is keyed by the column name from the table and the value is the aliases name. If a column is not aliased then it is put in the lookup table with it's original name.
+First we set up a lookup table of aliased column names in `colnames`. This is keyed by the column name from the table and the value is the aliases name. If a column is not aliased then it is put in the lookup table with its original name.
 
 Then for each row in the input table a new row is constructed with a column for each of `columns`, using the lookup table to name the column.
 

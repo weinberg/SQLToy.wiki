@@ -54,7 +54,7 @@ If we were to do an inner join now using the condition `employee.department_id =
 
 #### PostgreSQL example
 
-In PosgreSQL a LEFT JOIN on these tables looks like:
+In PostgreSQL a LEFT JOIN on these tables looks like:
 
 ```sql
 select * from employee left join department on employee.department_id = department.id

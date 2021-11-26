@@ -32,7 +32,7 @@ Note that the department table has a value (Engineering) which is not referenced
 
 #### PostgreSQL example
 
-In PosgreSQL a RIGHT JOIN on these tables looks like:
+In PostgreSQL a RIGHT JOIN on these tables looks like:
 
 ```sql
 SELECT * FROM employee RIGHT JOIN department on employee.department_id = department.id
