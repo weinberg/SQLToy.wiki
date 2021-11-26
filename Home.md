@@ -92,5 +92,4 @@ The contents of the Wiki are licensed separately under the [Creative Commons Att
 
 ***
 
-### Next section: [Key Concepts](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts)
-
+### Next section: [Data Model](https://github.com/weinberg/SQLToy/wiki/Data-Model)
