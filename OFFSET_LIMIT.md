@@ -169,4 +169,4 @@ Both functions return a new table with the subset of the rows from the original 
 
 ***
 
-### Next Section: [Subqueries](https://github.com/weinberg/SQLToy/wiki/Subqueries)
+### Next Section: [Conclusion](https://github.com/weinberg/SQLToy/wiki/Finally)
