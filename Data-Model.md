@@ -4,7 +4,7 @@ SQLToy has a very simple internal data model. We have no persistence so we do no
 
 Our database is stored in a variable called `database`. It is initialized like:
 
-```database
+```javascript
 function initSQLToy() {
   database = {
     tables: {}
@@ -60,5 +60,57 @@ Rows are just objects which have the column name as the key and the value for th
 }
 ```
 
-All told a table 
-    
+All together, a table to hold data about stories might be created like this:
+
+```javascript
+initSQLToy();
+CREATE_TABLE('stories');
+INSERT_INTO('stories', [
+{ id: 1, name: 'The Elliptical Machine that ate Manhattan', author_id: 1 },
+{ id: 2, name: 'Queen of the Bats', author_id: 2 },
+{ id: 3, name: 'ChocoMan', author_id: 3 },
+]);
+```
+
+The resulting table object looks like:
+   
+```JSON
+{
+  "name": "stories",
+  "rows": [
+    {
+      "id": 1,
+      "name": "The Elliptical Machine that ate Manhattan",
+      "author_id": 1
+    },
+    {
+      "id": 2,
+      "name": "Queen of the Bats",
+      "author_id": 2
+    },
+    {
+      "id": 3,
+      "name": "ChocoMan",
+      "author_id": 3
+    }
+  ]
+}
+``` 
+
+### Output helper `table`
+
+To print a table in a nice format you can use the `table()` helper. The above table looks like:
+
+```
+┌────┬─────────────────────────────────────────────┬───────────┐
+│ id │                    name                     │ author_id │
+├────┼─────────────────────────────────────────────┼───────────┤
+│ 1  │  The Elliptical Machine that ate Manhattan  │     1     │
+│ 2  │              Queen of the Bats              │     2     │
+│ 3  │                  ChocoMan                   │     3     │
+└────┴─────────────────────────────────────────────┴───────────┘
+```
+
+***
+
+Now you are ready for the next section: [Key Concepts](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts) 

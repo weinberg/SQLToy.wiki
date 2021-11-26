@@ -3,6 +3,7 @@
 Learn SQL by implementing a SQL database in Javascript
 
 1. [Intro](https://github.com/weinberg/SQLToy/wiki)
+1. [Data Model](https://github.com/weinberg/SQLToy/wiki/Data-Model)
 2. [Key Concepts](https://github.com/weinberg/SQLToy/wiki/Two-Key-Concepts)
 3. [FROM](https://github.com/weinberg/SQLToy/wiki/FROM)
 4. [CROSS_JOIN](https://github.com/weinberg/SQLToy/wiki/CROSS_JOIN)
