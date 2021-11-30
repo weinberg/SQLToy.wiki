@@ -104,7 +104,7 @@ The result is:
 
 `LEFT_JOIN(a,b, pred)`: leftJoin takes two tables and a predicate. Result will be a table which includes the cross join of all rows which satisfy the predicate or are from table a (with table b columns set to null).
 
-```
+```javascript
 const LEFT_JOIN = (a, b, pred) => {
   // Start by taking the cross join of a,b and creating a result table.
   const cp = CROSS_JOIN(a, b);
