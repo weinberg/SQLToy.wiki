@@ -52,7 +52,7 @@ Here is the cross join of the above two tables (with full column names):
 
 The inner join takes all rows from the cross join which match the condition.
 
-If we want to know the name of the department each employee is in then we want our condition to filter out only those rows where the `employee.department_id` column is equal to the `department.id` column. This condition provides meaning to our data by associating the data in the department table with the data in the employee table.
+If we want to know the name of the department each employee is in then we want our condition to select only those rows where the `employee.department_id` column is equal to the `department.id` column. This condition provides meaning to our data by associating the data in the department table with the data in the employee table.
 
 Before you go on, look at the above table and pick out the rows where `employee.department_id` matches the `department.id` column.
 
