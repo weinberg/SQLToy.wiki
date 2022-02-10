@@ -13,7 +13,7 @@ function initSQLToy() {
 }
 ```
 
-`database` has one property: `tables`. This stores all the tables in the database indexed by name. You can see how a
+`database` has one property: `tables`. This is an object which stores all the tables in the database indexed by name. You can see how a
 table is created in the `CREATE_TABLE` method:
 
 ```javascript
@@ -36,7 +36,7 @@ In the same vein we do not create a schema for our table. In a real database `CR
 types. This way the database can typecheck the values being inserted into the table. We forgo all that as well. We want
 to keep the focus on the SQL operations without worrying about error handling.
 
-The object which is inserted into the `tables` array is our new table. This object has two proerties: `name` and `rows`.
+The object which is inserted into the `tables` map is our new table. This object has two properties: `name` and `rows`.
 The `name` is the name of the table. This is used for output and for creating column names when doing joins.
 
 The second property is an array of rows. Each row is represented by an object. We can see how they are created
